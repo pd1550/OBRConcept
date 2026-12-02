@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+  command = '''
+set -eu
+mkdir -p public/old netlify/edge-functions
+cp obr27.js netlify/edge-functions/obr27.js
+cp *.jpg *.png style.css script.js public/old/
+sed 's|<head>|<head><base href="/old/">|' index.html > public/old/index.html
+for asset in *.jpg *.png style.css script.js; do
+  printf '/%s /old/%s 301\n' "$asset" "$asset"
+done > public/_redirects
+'''
